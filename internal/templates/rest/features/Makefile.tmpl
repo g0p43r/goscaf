@@ -1,0 +1,17 @@
+.PHONY: run test build
+
+# имя сервиса:
+# make run NAME=auth
+# make build NAME=gateway
+
+NAME ?= app
+
+run:
+	go run ./cmd/$(NAME)
+
+test:
+	go test ./...
+
+build:
+	mkdir -p bin
+	go build -o bin/$(NAME) ./cmd/$(NAME)

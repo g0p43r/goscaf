@@ -1,0 +1,17 @@
+version: "3"
+
+tasks:
+  run:
+    desc: Run the service
+    cmds:
+      - go run ./cmd/{{ .Name }}
+
+  test:
+    desc: Run tests
+    cmds:
+      - go test ./...
+
+  build:
+    desc: Build the service binary
+    cmds:
+      - go build -o bin/{{ .Name }} ./cmd/{{ .Name }}

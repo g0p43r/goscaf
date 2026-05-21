@@ -1,0 +1,11 @@
+package config
+
+type Config struct {
+	HTTPAddr string
+}
+
+func NewConfig() Config {
+	return Config{
+		HTTPAddr: ":8080",
+	}
+}

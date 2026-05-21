@@ -1,0 +1,7 @@
+package repository
+
+type {{ .EntityPascal }}Repository struct{}
+
+func New{{ .EntityPascal }}Repository() *{{ .EntityPascal }}Repository {
+	return &{{ .EntityPascal }}Repository{}
+}

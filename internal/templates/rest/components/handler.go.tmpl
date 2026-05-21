@@ -1,0 +1,25 @@
+package handler
+
+import "github.com/gofiber/fiber/v2"
+
+type {{ .EntityPascal }}Handler struct {
+	app *fiber.App
+}
+
+func New{{ .EntityPascal }}Handler(app *fiber.App) *{{ .EntityPascal }}Handler {
+	handler := &{{ .EntityPascal }}Handler{
+		app: app,
+	}
+	handler.registerRoutes()
+	return handler
+}
+
+func (handler *{{ .EntityPascal }}Handler) registerRoutes() {
+	handler.app.Get("/{{ .EntityName }}", handler.list)
+}
+
+func (handler *{{ .EntityPascal }}Handler) list(ctx *fiber.Ctx) error {
+	return ctx.JSON(fiber.Map{
+		"resource": "{{ .EntityName }}",
+	})
+}

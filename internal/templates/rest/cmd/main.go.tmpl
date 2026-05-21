@@ -1,0 +1,40 @@
+package main
+
+import (
+	"context"
+	"log"
+
+	"{{ .ModulePath }}/config"
+	"{{ .ModulePath }}/internal/handler"
+	"{{ .ModulePath }}/internal/repository"
+	"{{ .ModulePath }}/internal/service"
+	"github.com/gofiber/fiber/v2"
+	"go.uber.org/fx"
+)
+
+func main() {
+	fx.New(
+		config.NewModule(),
+		repository.NewModule(),
+		service.NewModule(),
+		handler.NewModule(),
+		fx.Provide(fiber.New),
+		fx.Invoke(registerServerLifecycle),
+	).Run()
+}
+
+func registerServerLifecycle(lc fx.Lifecycle, app *fiber.App, cfg config.Config) {
+	lc.Append(fx.Hook{
+		OnStart: func(ctx context.Context) error {
+			go func() {
+				if err := app.Listen(cfg.HTTPAddr); err != nil {
+					log.Printf("fiber server stopped: %v", err)
+				}
+			}()
+			return nil
+		},
+		OnStop: func(ctx context.Context) error {
+			return app.ShutdownWithContext(ctx)
+		},
+	})
+}

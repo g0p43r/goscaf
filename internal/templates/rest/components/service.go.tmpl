@@ -1,0 +1,7 @@
+package service
+
+type {{ .EntityPascal }}Service struct{}
+
+func New{{ .EntityPascal }}Service() *{{ .EntityPascal }}Service {
+	return &{{ .EntityPascal }}Service{}
+}
